@@ -1,0 +1,130 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Dashboard - Hospital Management{% endblock %}
+
+{% block content %}
+
+<h2 class="fw-bold mb-4">Hospital Dashboard</h2>
+
+<!-- Dashboard Statistics -->
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card bg-primary text-white shadow">
+            <div class="card-body">
+                <h5>Total Doctors</h5>
+                <h2>{{ total_doctors }}</h2>
+                <a href="{% url 'doctors' %}" class="text-white">View Doctors</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white shadow">
+            <div class="card-body">
+                <h5>Total Patients</h5>
+                <h2>{{ total_patients }}</h2>
+                <a href="{% url 'patients' %}" class="text-white">View Patients</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-info text-white shadow">
+            <div class="card-body">
+                <h5>Total Appointments</h5>
+                <h2>{{ total_appointments }}</h2>
+                <a href="{% url 'appointments' %}" class="text-white">View Appointments</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-warning shadow">
+            <div class="card-body">
+                <h5>Total Prescriptions</h5>
+                <h2>{{ total_prescriptions }}</h2>
+                <a href="{% url 'prescriptions' %}" class="text-dark">View Prescriptions</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-danger text-white shadow">
+            <div class="card-body">
+                <h5>Total Bills</h5>
+                <h2>{{ total_bills }}</h2>
+                <a href="{% url 'billings' %}" class="text-white">View Bills</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Medicine Alerts -->
+<h3 class="fw-bold mt-5 mb-3">Medicine Alerts</h3>
+
+<div class="row g-4">
+
+    <!-- Low Stock Alert -->
+    <div class="col-md-6">
+        <div class="card border-warning shadow">
+            <div class="card-header bg-warning text-dark fw-bold">
+                Low Stock Alert ({{ low_stock_count }})
+            </div>
+
+            <div class="card-body">
+
+                {% if low_stock_medicines %}
+                    {% for medicine in low_stock_medicines %}
+                        <div class="d-flex justify-content-between border-bottom py-2">
+                            <span>{{ medicine.name }}</span>
+                            <span class="text-danger fw-bold">
+                                {{ medicine.quantity }} Left
+                            </span>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-success mb-0">
+                        All medicines are sufficiently stocked.
+                    </p>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Expired Medicine Alert -->
+    <div class="col-md-6">
+        <div class="card border-danger shadow">
+            <div class="card-header bg-danger text-white fw-bold">
+                Expired Medicine Alert ({{ expired_medicine_count }})
+            </div>
+
+            <div class="card-body">
+
+                {% if expired_medicines %}
+                    {% for medicine in expired_medicines %}
+                        <div class="d-flex justify-content-between border-bottom py-2">
+                            <span>{{ medicine.name }}</span>
+                            <span class="text-danger fw-bold">
+                                Expired: {{ medicine.expiry_date }}
+                            </span>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-success mb-0">
+                        No expired medicines found.
+                    </p>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

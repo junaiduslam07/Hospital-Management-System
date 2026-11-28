@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Hospital Management System</title>
+</head>
+<body>
+
+    <h2>Hospital Management System</h2>
+    <h3>Login</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Username:</label><br>
+        <input type="text" name="username" required>
+        <br><br>
+
+        <label>Password:</label><br>
+        <input type="password" name="password" required>
+        <br><br>
+
+        <button type="submit">Login</button>
+    </form>
+
+</body>
+</html>

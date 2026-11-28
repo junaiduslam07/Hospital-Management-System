@@ -1,0 +1,52 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Edit Medicine{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-warning">
+        <h4 class="mb-0">Edit Medicine Information</h4>
+    </div>
+
+    <div class="card-body">
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Medicine Name</label>
+                <input type="text" name="name" class="form-control"
+                       value="{{ medicine.name }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Company Name</label>
+                <input type="text" name="company" class="form-control"
+                       value="{{ medicine.company }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Quantity</label>
+                <input type="number" name="quantity" min="0" class="form-control"
+                       value="{{ medicine.quantity }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Price (Tk)</label>
+                <input type="number" name="price" min="0" step="0.01"
+                       class="form-control" value="{{ medicine.price }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Expiry Date</label>
+                <input type="date" name="expiry_date" class="form-control"
+                       value="{{ medicine.expiry_date|date:'Y-m-d' }}" required>
+            </div>
+
+            <button type="submit" class="btn btn-warning">Update Medicine</button>
+            <a href="{% url 'medicines' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

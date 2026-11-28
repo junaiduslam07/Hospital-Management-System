@@ -1,0 +1,115 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Medical History{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Medical History Management</h2>
+
+<div class="card shadow mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5>Add Medical History</h5>
+    </div>
+
+    <div class="card-body">
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label>Patient</label>
+                <select name="patient" class="form-select" required>
+                    <option value="">Select Patient</option>
+                    {% for patient in patients %}
+                    <option value="{{ patient.id }}">
+                        {{ patient.name }} - {{ patient.blood_group }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>Previous Illness</label>
+                <textarea name="previous_illness" class="form-control"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label>Previous Surgery</label>
+                <textarea name="previous_surgery" class="form-control"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label>Allergies</label>
+                <textarea name="allergies" class="form-control"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label>Chronic Diseases</label>
+                <textarea name="chronic_diseases" class="form-control"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label>Medical Notes</label>
+                <textarea name="medical_notes" class="form-control"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label>Record Date</label>
+                <input type="date" name="record_date" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-success">Save History</button>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-header bg-dark text-white">
+        <h5>Medical History Records</h5>
+    </div>
+
+    <div class="card-body table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-primary">
+                <tr>
+                    <th>Patient</th>
+                    <th>Previous Illness</th>
+                    <th>Surgery</th>
+                    <th>Allergies</th>
+                    <th>Chronic Diseases</th>
+                    <th>Notes</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for history in histories %}
+                <tr>
+                    <td>{{ history.patient.name }}</td>
+                    <td>{{ history.previous_illness|default:"-" }}</td>
+                    <td>{{ history.previous_surgery|default:"-" }}</td>
+                    <td>{{ history.allergies|default:"-" }}</td>
+                    <td>{{ history.chronic_diseases|default:"-" }}</td>
+                    <td>{{ history.medical_notes|default:"-" }}</td>
+                    <td>{{ history.record_date }}</td>
+                    <td>
+                        <form method="POST" action="{% url 'delete_medical_history' history.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Delete this record?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center">No records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

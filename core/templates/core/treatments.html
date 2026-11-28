@@ -1,0 +1,117 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Treatment Management{% endblock %}
+
+{% block content %}
+
+<h2 class="text-primary fw-bold mb-4">Treatment Management</h2>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Add New Treatment</h5>
+    </div>
+
+    <div class="card-body">
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Select Patient</label>
+                    <select name="patient" class="form-select" required>
+                        <option value="">Choose Patient</option>
+                        {% for patient in patients %}
+                        <option value="{{ patient.id }}">{{ patient.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Select Doctor</label>
+                    <select name="doctor" class="form-select" required>
+                        <option value="">Choose Doctor</option>
+                        {% for doctor in doctors %}
+                        <option value="{{ doctor.id }}">{{ doctor.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Diagnosis</label>
+                    <input type="text" name="diagnosis" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Treatment Date</label>
+                    <input type="date" name="treatment_date" class="form-control" required>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Treatment Description</label>
+                    <textarea name="description" class="form-control" rows="3" required></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-3">
+                Add Treatment
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Treatment Records</h5>
+    </div>
+
+    <div class="card-body table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Diagnosis</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for treatment in treatments %}
+                <tr>
+                    <td>{{ treatment.id }}</td>
+                    <td>{{ treatment.patient.name }}</td>
+                    <td>{{ treatment.doctor.name }}</td>
+                    <td>{{ treatment.diagnosis }}</td>
+                    <td>{{ treatment.description }}</td>
+                    <td>{{ treatment.treatment_date }}</td>
+                    <td>
+                        <a href="{% url 'edit_treatment' treatment.id %}"
+                           class="btn btn-sm btn-warning">Edit</a>
+
+                        <form method="POST"
+                              action="{% url 'delete_treatment' treatment.id %}"
+                              class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-danger"
+                                onclick="return confirm('Delete this treatment?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center">No treatment records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

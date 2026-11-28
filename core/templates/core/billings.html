@@ -1,0 +1,143 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Billing Management{% endblock %}
+
+{% block content %}
+
+<h2 class="text-primary fw-bold mb-4">Billing Management</h2>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Create New Patient Bill</h5>
+    </div>
+
+    <div class="card-body">
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Select Patient</label>
+                    <select name="patient" class="form-select" required>
+                        <option value="">Choose Patient</option>
+                        {% for patient in patients %}
+                        <option value="{{ patient.id }}">{{ patient.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Bill Description</label>
+                    <input type="text" name="description"
+                           class="form-control" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Total Bill (৳)</label>
+                    <input type="number" name="total_amount"
+                           class="form-control" min="0.01"
+                           step="0.01" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Paid Amount (৳)</label>
+                    <input type="number" name="paid_amount"
+                           class="form-control" min="0"
+                           step="0.01" value="0" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Bill Date</label>
+                    <input type="date" name="bill_date"
+                           class="form-control" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-3">
+                Create Bill
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Patient Bill Records</h5>
+    </div>
+
+    <div class="card-body table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Description</th>
+                    <th>Total Bill</th>
+                    <th>Paid</th>
+                    <th>Due</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for bill in bills %}
+                <tr>
+                    <td>{{ bill.id }}</td>
+                    <td>{{ bill.patient.name }}</td>
+                    <td>{{ bill.description }}</td>
+                    <td>৳ {{ bill.total_amount|floatformat:2 }}</td>
+                    <td>৳ {{ bill.paid_amount|floatformat:2 }}</td>
+                    <td>৳ {{ bill.due_amount|floatformat:2 }}</td>
+                    <td>{{ bill.bill_date|date:"d-m-Y" }}</td>
+
+                    <td>
+                        {% if bill.payment_status == 'Paid' %}
+                            <span class="badge bg-success">Paid</span>
+                        {% elif bill.payment_status == 'Partial' %}
+                            <span class="badge bg-warning text-dark">Partial</span>
+                        {% else %}
+                            <span class="badge bg-danger">Unpaid</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <a href="{% url 'print_bill' bill.id %}"
+                           target="_blank"
+                           class="btn btn-sm btn-success mb-1">
+                            Print Bill
+                        </a>
+
+                        <a href="{% url 'edit_billing' bill.id %}"
+                           class="btn btn-sm btn-warning mb-1">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{% url 'delete_billing' bill.id %}"
+                              class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-danger mb-1"
+                                onclick="return confirm('Delete this bill?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="text-center">
+                        No bill records found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

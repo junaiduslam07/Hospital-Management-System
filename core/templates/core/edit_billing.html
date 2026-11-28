@@ -1,0 +1,62 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Edit Patient Bill{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-warning">
+        <h4 class="mb-0">Edit Patient Bill</h4>
+    </div>
+
+    <div class="card-body">
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Select Patient</label>
+                <select name="patient" class="form-select" required>
+                    {% for patient in patients %}
+                    <option value="{{ patient.id }}"
+                        {% if bill.patient_id == patient.id %}selected{% endif %}>
+                        {{ patient.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Bill Description</label>
+                <input type="text" name="description"
+                       class="form-control"
+                       value="{{ bill.description }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Total Bill (৳)</label>
+                <input type="number" name="total_amount"
+                       class="form-control" min="0.01"
+                       step="0.01" value="{{ bill.total_amount }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Paid Amount (৳)</label>
+                <input type="number" name="paid_amount"
+                       class="form-control" min="0"
+                       step="0.01" value="{{ bill.paid_amount }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Bill Date</label>
+                <input type="date" name="bill_date"
+                       class="form-control"
+                       value="{{ bill.bill_date|date:'Y-m-d' }}" required>
+            </div>
+
+            <button type="submit" class="btn btn-warning">Update Bill</button>
+            <a href="{% url 'billings' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

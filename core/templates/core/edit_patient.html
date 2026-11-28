@@ -1,0 +1,71 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Edit Patient{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <div class="card shadow">
+        <div class="card-header bg-warning">
+            <h4>Edit Patient Information</h4>
+        </div>
+
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label>Patient Name</label>
+                    <input type="text" name="name" class="form-control"
+                           value="{{ patient.name }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Age</label>
+                    <input type="number" name="age" class="form-control"
+                           value="{{ patient.age }}" min="0" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Gender</label>
+                    <select name="gender" class="form-select" required>
+                        <option value="Male" {% if patient.gender == "Male" %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if patient.gender == "Female" %}selected{% endif %}>Female</option>
+                        <option value="Other" {% if patient.gender == "Other" %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label>Blood Group</label>
+                    <select name="blood_group" class="form-select">
+                        <option value="">Select Blood Group</option>
+                        <option value="A+" {% if patient.blood_group == "A+" %}selected{% endif %}>A+</option>
+                        <option value="A-" {% if patient.blood_group == "A-" %}selected{% endif %}>A-</option>
+                        <option value="B+" {% if patient.blood_group == "B+" %}selected{% endif %}>B+</option>
+                        <option value="B-" {% if patient.blood_group == "B-" %}selected{% endif %}>B-</option>
+                        <option value="AB+" {% if patient.blood_group == "AB+" %}selected{% endif %}>AB+</option>
+                        <option value="AB-" {% if patient.blood_group == "AB-" %}selected{% endif %}>AB-</option>
+                        <option value="O+" {% if patient.blood_group == "O+" %}selected{% endif %}>O+</option>
+                        <option value="O-" {% if patient.blood_group == "O-" %}selected{% endif %}>O-</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label>Phone Number</label>
+                    <input type="text" name="phone" class="form-control"
+                           value="{{ patient.phone }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Address</label>
+                    <textarea name="address" class="form-control" required>{{ patient.address }}</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success">Update Patient</button>
+                <a href="{% url 'patients' %}" class="btn btn-secondary">Back</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
