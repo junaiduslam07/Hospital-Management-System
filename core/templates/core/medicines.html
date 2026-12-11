@@ -14,18 +14,18 @@
     </div>
 
     <div class="card-body">
-        <form method="POST">
+        <form method="POST" autocomplete="off">
             {% csrf_token %}
 
             <div class="row g-3">
                 <div class="col-md-6">
                     <label class="form-label">Medicine Name</label>
-                    <input type="text" name="name" class="form-control" required>
+                    <input type="text" name="name" class="form-control" autocomplete="off" required>
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">Company Name</label>
-                    <input type="text" name="company" class="form-control" required>
+                    <input type="text" name="company" class="form-control" autocomplete="off" required>
                 </div>
 
                 <div class="col-md-4">
@@ -60,45 +60,26 @@
     <div class="card-body">
         <form method="GET">
             <div class="row g-3">
-
                 <div class="col-md-6">
                     <label class="form-label">Search Medicine</label>
-                    <input
-                        type="text"
-                        name="search"
-                        class="form-control"
-                        placeholder="Enter medicine or company name"
-                        value="{{ search_query }}"
-                    >
+                    <input type="text" name="search" class="form-control"
+                           placeholder="Enter medicine or company name"
+                           value="{{ search_query }}">
                 </div>
 
                 <div class="col-md-4">
                     <label class="form-label">Filter by Status</label>
                     <select name="status" class="form-select">
-                        <option value="all" {% if selected_status == 'all' %}selected{% endif %}>
-                            All Medicines
-                        </option>
-
-                        <option value="low_stock" {% if selected_status == 'low_stock' %}selected{% endif %}>
-                            Low Stock
-                        </option>
-
-                        <option value="expired" {% if selected_status == 'expired' %}selected{% endif %}>
-                            Expired
-                        </option>
-
-                        <option value="valid" {% if selected_status == 'valid' %}selected{% endif %}>
-                            Valid
-                        </option>
+                        <option value="all" {% if selected_status == 'all' %}selected{% endif %}>All Medicines</option>
+                        <option value="low_stock" {% if selected_status == 'low_stock' %}selected{% endif %}>Low Stock</option>
+                        <option value="expired" {% if selected_status == 'expired' %}selected{% endif %}>Expired</option>
+                        <option value="valid" {% if selected_status == 'valid' %}selected{% endif %}>Valid</option>
                     </select>
                 </div>
 
                 <div class="col-md-2 d-flex align-items-end">
-                    <button type="submit" class="btn btn-primary w-100">
-                        Search
-                    </button>
+                    <button type="submit" class="btn btn-primary w-100">Search</button>
                 </div>
-
             </div>
 
             <a href="{% url 'medicines' %}" class="btn btn-secondary btn-sm mt-3">
@@ -112,14 +93,11 @@
 <div class="card shadow-sm">
     <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
         <h5 class="mb-0">Medicine List</h5>
-        <span class="badge bg-light text-dark">
-            {{ medicines|length }} Medicines
-        </span>
+        <span class="badge bg-light text-dark">{{ medicines|length }} Medicines</span>
     </div>
 
     <div class="card-body table-responsive">
         <table class="table table-bordered table-hover align-middle">
-
             <thead class="table-success">
                 <tr>
                     <th>ID</th>
@@ -146,41 +124,29 @@
 
                     <td>
                         {% if medicine.quantity <= 10 %}
-                            <span class="badge bg-warning text-dark">
-                                Low Stock
-                            </span>
+                            <span class="badge bg-warning text-dark">Low Stock</span>
                         {% else %}
-                            <span class="badge bg-success">
-                                In Stock
-                            </span>
+                            <span class="badge bg-success">In Stock</span>
                         {% endif %}
                     </td>
 
                     <td>
                         {% if medicine.expiry_date < today %}
-                            <span class="badge bg-danger">
-                                Expired
-                            </span>
+                            <span class="badge bg-danger">Expired</span>
                         {% else %}
-                            <span class="badge bg-success">
-                                Valid
-                            </span>
+                            <span class="badge bg-success">Valid</span>
                         {% endif %}
                     </td>
 
                     <td>
                         <a href="{% url 'edit_medicine' medicine.id %}"
-                           class="btn btn-sm btn-warning mb-1">
-                            Edit
-                        </a>
+                           class="btn btn-sm btn-warning mb-1">Edit</a>
 
                         <form method="POST"
                               action="{% url 'delete_medicine' medicine.id %}"
                               class="d-inline">
                             {% csrf_token %}
-
-                            <button type="submit"
-                                    class="btn btn-sm btn-danger mb-1"
+                            <button type="submit" class="btn btn-sm btn-danger mb-1"
                                     onclick="return confirm('Delete this medicine?')">
                                 Delete
                             </button>
@@ -196,7 +162,6 @@
                 </tr>
                 {% endfor %}
             </tbody>
-
         </table>
     </div>
 </div>

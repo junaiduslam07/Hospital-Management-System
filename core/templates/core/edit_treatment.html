@@ -1,0 +1,76 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Edit Treatment{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Edit Treatment</h4>
+        </div>
+
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Patient</label>
+                    <select name="patient" class="form-select" required>
+                        {% for patient in patients %}
+                        <option value="{{ patient.id }}"
+                            {% if patient.id == treatment.patient_id %}selected{% endif %}>
+                            {{ patient.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Doctor</label>
+                    <select name="doctor" class="form-select" required>
+                        {% for doctor in doctors %}
+                        <option value="{{ doctor.id }}"
+                            {% if doctor.id == treatment.doctor_id %}selected{% endif %}>
+                            {{ doctor.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Diagnosis</label>
+                    <input type="text" name="diagnosis"
+                           class="form-control"
+                           value="{{ treatment.diagnosis }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea name="description"
+                              class="form-control"
+                              rows="4">{{ treatment.description }}</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Treatment Date</label>
+                    <input type="date" name="treatment_date"
+                           class="form-control"
+                           value="{{ treatment.treatment_date|date:'Y-m-d' }}"
+                           required>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Update Treatment
+                </button>
+
+                <a href="{% url 'treatments' %}" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
